@@ -8,15 +8,10 @@
 body{font-family:Arial,sans-serif;max-width:800px;margin:0 auto;padding:20px;line-height:1.7;color:#222;background:#fafafa}
 header{text-align:center;border-bottom:2px solid #2b4c7e;padding-bottom:15px}
 h1{margin:10px 0 5px;color:#2b4c7e}
-.contact{color:#555;font-size:15px}
 .lang-buttons{text-align:center;margin:15px 0}
 .lang-buttons button{margin:0 4px;padding:6px 14px;border:1px solid #2b4c7e;background:#fff;color:#2b4c7e;border-radius:6px;cursor:pointer;font-size:15px}
 .lang-buttons button.active{background:#2b4c7e;color:#fff}
-h2{color:#2b4c7e;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:28px}
-h3{margin:14px 0 2px}
-.meta{color:#666;font-style:italic;margin:0}
-ul{padding-left:22px}
-[dir="rtl"] ul{padding-left:0;padding-right:22px}
+#content{min-height:300px;text-align:center;padding-top:20px}
 </style>
 </head>
 <body>
@@ -27,65 +22,13 @@ ul{padding-left:22px}
 </div>
 <header>
 <h1 id="name"></h1>
-<p class="contact">Jakarta, Indonesia | +62 821-1316-2112 (WhatsApp) | Wailx2012@gmail.com</p>
 </header>
 <main id="content"></main>
 <script>
 const T = {
-en: {
-  name: "Wail Al-Hebshi Alhashmi",
-  summaryTitle: "Professional Summary",
-  summary: "Administration and advertising professional with more than 15 years of experience in automotive, luxury retail and independent project work. Led a design, advertising and public relations department for ten years at a distributor of international watch brands. Skilled in administrative coordination, graphic design (Adobe Photoshop), IT support and data entry. Certified in Agile Project Management. Seeking a full-time position and available to relocate.",
-  skillsTitle: "Core Skills",
-  skills: ["Administration: task distribution, team coordination, administrative control", "Design and Marketing: Adobe Photoshop, advertising design, public relations support", "IT Support: technical support, data entry", "Project Management: Agile methods, time management, multitasking", "Interpersonal: communication, adaptability, punctuality, teamwork"],
-  expTitle: "Professional Experience",
-  exp: [
-    {r: "Freelance Professional", p: "2017 – 2026", o: "Various Independent Projects", b: ["Carried out a variety of independent freelance projects for different clients.", "Managed own time, tasks and client communication to deliver work on schedule."]},
-    {r: "Advertising and Publicity Department Manager", p: "2007 – 2017", o: "Aldawliyah for Watches and Jewelry, Jeddah, Saudi Arabia", b: ["Led the Design, Advertising and Public Relations Department for ten years.", "Produced advertising designs for international watch brands using Adobe Photoshop.", "Provided IT technical support and handled data entry."]},
-    {r: "Warehouse Administration Supervisor", p: "2004 – 2006", o: "Mohamed Yousuf Naghi Motors (Mini Cooper, BMW and Rolls-Royce dealer), Jeddah, Saudi Arabia", b: ["Supervised administration of the spare parts warehouse for premium automotive brands."]},
-    {r: "Assistant Manager, Installment Department", p: "2002 – 2003", o: "Nissan Motor, Mecca, Saudi Arabia", b: ["Assisted in managing the Installment Department at the customer accounts centre.", "Supported customer account management and payment follow-up."]}
-  ],
-  eduTitle: "Education and Certifications",
-  edu: ["Certificate Course, Sustainable Agricultural Land Management, University of Florida, 2026", "Google Certificate, Agile Project Management, 2026", "Graphic Design (Adobe Photoshop), 2009 – 2016", "High School Completion Certificate, Mecca, Saudi Arabia, 1995"],
-  langTitle: "Languages",
-  langs: "English (very good) • Arabic (native) • Indonesian (fluent) • Malay (very good)"
-},
-id: {
-  name: "Wail Al-Hebshi Alhashmi",
-  summaryTitle: "Ringkasan Profesional",
-  summary: "Profesional administrasi dan periklanan dengan pengalaman lebih dari 15 tahun di bidang otomotif, ritel barang mewah, dan proyek independen. Memimpin departemen desain, periklanan, dan hubungan masyarakat selama sepuluh tahun di distributor merek jam tangan internasional. Terampil dalam koordinasi administrasi, desain grafis (Adobe Photoshop), dukungan TI, dan entri data. Bersertifikat Manajemen Proyek Agile. Mencari posisi penuh waktu dan bersedia pindah domisili.",
-  skillsTitle: "Keahlian Utama",
-  skills: ["Administrasi: pembagian tugas, koordinasi tim, kontrol administrasi", "Desain dan Pemasaran: Adobe Photoshop, desain iklan, dukungan hubungan masyarakat", "Dukungan TI: dukungan teknis, entri data", "Manajemen Proyek: metode Agile, manajemen waktu, multitasking", "Interpersonal: komunikasi, adaptabilitas, ketepatan waktu, kerja tim"],
-  expTitle: "Pengalaman Profesional",
-  exp: [
-    {r: "Profesional Freelance", p: "2017 – 2026", o: "Berbagai Proyek Independen", b: ["Menjalankan berbagai proyek freelance independen untuk klien yang berbeda.", "Mengatur waktu, tugas, dan komunikasi klien sendiri untuk menyelesaikan pekerjaan tepat waktu."]},
-    {r: "Manajer Departemen Periklanan dan Publisitas", p: "2007 – 2017", o: "Aldawliyah for Watches and Jewelry, Jeddah, Arab Saudi", b: ["Memimpin Departemen Desain, Periklanan, dan Hubungan Masyarakat selama sepuluh tahun.", "Membuat desain iklan untuk merek jam tangan internasional menggunakan Adobe Photoshop.", "Memberikan dukungan teknis TI dan menangani entri data."]},
-    {r: "Supervisor Administrasi Gudang", p: "2004 – 2006", o: "Mohamed Yousuf Naghi Motors (dealer Mini Cooper, BMW, dan Rolls-Royce), Jeddah, Arab Saudi", b: ["Mengawasi administrasi gudang suku cadang untuk merek otomotif premium."]},
-    {r: "Asisten Manajer, Departemen Cicilan", p: "2002 – 2003", o: "Nissan Motor, Mekkah, Arab Saudi", b: ["Membantu mengelola Departemen Cicilan di pusat layanan rekening pelanggan.", "Mendukung pengelolaan rekening pelanggan dan tindak lanjut pembayaran."]}
-  ],
-  eduTitle: "Pendidikan dan Sertifikasi",
-  edu: ["Kursus Sertifikat, Manajemen Lahan Pertanian Berkelanjutan, University of Florida, 2026", "Sertifikat Google, Manajemen Proyek Agile, 2026", "Desain Grafis (Adobe Photoshop), 2009 – 2016", "Ijazah Sekolah Menengah Atas, Mekkah, Arab Saudi, 1995"],
-  langTitle: "Bahasa",
-  langs: "Inggris (sangat baik) • Arab (penutur asli) • Indonesia (fasih) • Melayu (sangat baik)"
-},
-ar: {
-  name: "وائل الحبشي الهاشمي",
-  summaryTitle: "الملخص المهني",
-  summary: "محترف في الإدارة والإعلان بخبرة تزيد على 15 عاماً في قطاعات السيارات وتجارة التجزئة الفاخرة والمشاريع المستقلة. قاد قسم التصميم والإعلان والعلاقات العامة لمدة عشر سنوات لدى موزع لعلامات الساعات العالمية. يتمتع بمهارات في التنسيق الإداري والتصميم الجرافيكي (Adobe Photoshop) ودعم تقنية المعلومات وإدخال البيانات. حاصل على شهادة في إدارة المشاريع Agile. يبحث عن وظيفة بدوام كامل ومستعد للانتقال إلى مدينة أخرى.",
-  skillsTitle: "المهارات الأساسية",
-  skills: ["الإدارة: توزيع المهام، تنسيق الفريق، الرقابة الإدارية", "التصميم والتسويق: Adobe Photoshop، تصميم الإعلانات، دعم العلاقات العامة", "دعم تقنية المعلومات: الدعم الفني، إدخال البيانات", "إدارة المشاريع: منهجيات Agile، إدارة الوقت، تعدد المهام", "المهارات الشخصية: التواصل، التكيف، الالتزام بالمواعيد، العمل الجماعي"],
-  expTitle: "الخبرة المهنية",
-  exp: [
-    {r: "مستقل (فريلانسر)", p: "2017 – 2026", o: "مشاريع مستقلة متنوعة", b: ["تنفيذ مشاريع حرة متنوعة لعملاء مختلفين.", "إدارة الوقت والمهام والتواصل مع العملاء لتسليم العمل في موعده."]},
-    {r: "مدير قسم الإعلان والدعاية", p: "2007 – 2017", o: "Aldawliyah for Watches and Jewelry، جدة، المملكة العربية السعودية", b: ["قاد قسم التصميم والإعلان والعلاقات العامة لمدة عشر سنوات.", "أنتج تصاميم إعلانية لعلامات ساعات عالمية باستخدام Adobe Photoshop.", "قدم الدعم الفني لتقنية المعلومات وتولى إدخال البيانات."]},
-    {r: "مشرف إدارة المستودعات", p: "2004 – 2006", o: "Mohamed Yousuf Naghi Motors (وكيل Mini Cooper وBMW وRolls-Royce)، جدة، المملكة العربية السعودية", b: ["أشرف على إدارة مستودع قطع الغيار لعلامات سيارات فاخرة."]},
-    {r: "مساعد مدير، قسم التقسيط", p: "2002 – 2003", o: "Nissan Motor، مكة المكرمة، المملكة العربية السعودية", b: ["ساعد في إدارة قسم التقسيط في مركز خدمة حسابات العملاء.", "دعم إدارة حسابات العملاء ومتابعة المدفوعات."]}
-  ],
-  eduTitle: "التعليم والشهادات",
-  edu: ["دورة شهادة في إدارة الأراضي الزراعية المستدامة، معتمدة من جامعة فلوريدا، 2026", "شهادة Google في إدارة المشاريع Agile، 2026", "تصميم جرافيكي (Adobe Photoshop)، 2009 – 2016", "شهادة إتمام الثانوية، مكة المكرمة، المملكة العربية السعودية، 1995"],
-  langTitle: "اللغات",
-  langs: "الإنجليزية (جيد جداً) • العربية (اللغة الأم) • الإندونيسية (طلاقة) • الملايوية (جيد جداً)"
-}
+  en: { name: "Wail Al-Hebshi Alhashmi", welcome: "Welcome to my personal website. More content coming soon." },
+  id: { name: "Wail Al-Hebshi Alhashmi", welcome: "Selamat datang di situs pribadi saya. Konten lainnya segera hadir." },
+  ar: { name: "وائل الحبشي الهاشمي", welcome: "مرحباً بكم في موقعي الشخصي. محتوى إضافي قريباً." }
 };
 
 function setLang(l) {
@@ -94,17 +37,7 @@ function setLang(l) {
   document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
   document.title = d.name;
   document.getElementById('name').textContent = d.name;
-
-  let h = `<h2>${d.summaryTitle}</h2><p>${d.summary}</p>`;
-  h += `<h2>${d.skillsTitle}</h2><ul>${d.skills.map(s => `<li>${s}</li>`).join('')}</ul>`;
-  h += `<h2>${d.expTitle}</h2>`;
-  d.exp.forEach(e => {
-    h += `<h3>${e.r} (${e.p})</h3><p class="meta">${e.o}</p><ul>${e.b.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  });
-  h += `<h2>${d.eduTitle}</h2><ul>${d.edu.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  h += `<h2>${d.langTitle}</h2><p>${d.langs}</p>`;
-  document.getElementById('content').innerHTML = h;
-
+  document.getElementById('content').innerHTML = `<p>${d.welcome}</p>`;
   document.querySelectorAll('.lang-buttons button').forEach(b => b.classList.remove('active'));
   document.getElementById('btn-' + l).classList.add('active');
 }
