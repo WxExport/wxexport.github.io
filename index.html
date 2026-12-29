@@ -12,9 +12,11 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .logo span{color:#c9a227}
 .lang button{margin-left:6px;padding:6px 12px;border:1px solid #c9a227;background:transparent;color:#fff;border-radius:6px;cursor:pointer;font-size:14px}
 .lang button.active{background:#c9a227;color:#1f3a5f}
-.hero{position:relative;min-height:440px;background:url('hero.jpg') center/cover no-repeat #1f3a5f;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background:rgba(15,30,50,.55)}
-.hero-inner{position:relative;max-width:760px;padding:30px 20px}
+.hero{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#1f3a5f}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease-in-out}
+.slide.show{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(15,30,50,.55);z-index:1}
+.hero-inner{position:relative;z-index:2;max-width:760px;padding:30px 20px}
 .hero h1{font-size:36px;margin:0 0 14px;line-height:1.25}
 .hero p{font-size:18px;margin:0 0 26px}
 .btn{display:inline-block;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:bold;margin:6px}
@@ -54,6 +56,11 @@ footer{text-align:center;color:#777;font-size:13px;padding:30px 0;border-top:1px
 </nav>
 
 <header class="hero">
+  <div class="slide" style="background-image:url('slide1.webp')"></div>
+  <div class="slide" style="background-image:url('slide2.webp')"></div>
+  <div class="slide" style="background-image:url('slide3.webp')"></div>
+  <div class="slide" style="background-image:url('slide4.webp')"></div>
+  <div class="slide" style="background-image:url('slide5.webp')"></div>
   <div class="hero-inner">
     <h1 id="t-title"></h1>
     <p id="t-intro"></p>
@@ -93,6 +100,17 @@ footer{text-align:center;color:#777;font-size:13px;padding:30px 0;border-top:1px
 </section>
 
 <footer>© WxExport</footer>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+slides[0].classList.add('show');
+setInterval(() => {
+  slides[current].classList.remove('show');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('show');
+}, 5000);
+</script>
 
 <script>
 const T = {
