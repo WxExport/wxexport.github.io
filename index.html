@@ -56,9 +56,32 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .contact-box p{margin:0 0 18px;opacity:.95}
 .mail{font-size:15px;opacity:.85}
 footer{text-align:center;color:#777;font-size:13px;padding:30px 0;border-top:1px solid #e5e7eb;margin-top:40px}
+footer a{color:#1f3a5f;cursor:pointer;text-decoration:underline}
 
 .wa-float{position:fixed;inset-inline-end:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20}
 .wa-float:hover{transform:scale(1.07)}
+
+/* Legal modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:12px}
+.modal.open{display:flex}
+.modal-box{position:relative;width:min(760px,75vw);height:min(78vh,680px);background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.modal-box::before{content:"";position:absolute;left:50%;top:50%;width:70%;height:70%;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a5f' stroke-width='0.6'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Crect x='9' y='11' width='6' height='5' rx='1'/%3E%3Cpath d='M10 11V9a2 2 0 0 1 4 0v2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
+.modal-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#1f3a5f;color:#fff;padding:12px 16px}
+.modal-head .mlogo{font-weight:bold;font-size:18px;letter-spacing:1px}
+.modal-head .mlogo span{color:#c9a227}
+.modal-close{background:transparent;border:1px solid #c9a227;color:#fff;border-radius:6px;width:34px;height:34px;font-size:18px;cursor:pointer;line-height:1}
+.modal-tabs{position:relative;z-index:2;display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid #e5e7eb;background:#f7f8fa}
+.modal-tabs button{border:0;background:transparent;padding:10px 14px;font-size:15px;color:#1f3a5f;cursor:pointer;border-bottom:3px solid transparent;font-weight:bold}
+.modal-tabs button.active{border-bottom-color:#c9a227}
+.modal-body{position:relative;z-index:1;flex:1;overflow-y:auto;padding:20px 24px;color:#333;font-size:15px;line-height:1.7}
+.modal-body h3{color:#1f3a5f;font-size:17px;margin:18px 0 6px}
+.modal-body h3:first-child{margin-top:0}
+.modal-body p{margin:0 0 8px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.modal-body .updated{color:#777;font-size:13px;margin-top:20px}
+.wm-logo{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font-size:clamp(42px,9vw,72px);font-weight:bold;letter-spacing:2px;color:#1f3a5f;opacity:.05;white-space:nowrap;pointer-events:none;z-index:0}
+.wm-logo span{color:#c9a227}
 
 /* Dark mode */
 body.dark{background:#0f172a;color:#e2e8f0}
@@ -74,6 +97,15 @@ body.dark .icon svg{stroke:#c9a227}
 body.dark .quote-box input,body.dark .quote-box select,body.dark .quote-box textarea{background:#0f172a;color:#e2e8f0;border-color:#334155}
 body.dark .contact-box{background:#162a4a}
 body.dark footer{color:#94a3b8;border-top-color:#1e293b}
+body.dark footer a{color:#c9a227}
+body.dark .modal-box{background:#1e293b;color:#e2e8f0}
+body.dark .modal-tabs{background:#111c31;border-bottom-color:#334155}
+body.dark .modal-tabs button{color:#c9a227}
+body.dark .modal-body{color:#e2e8f0}
+body.dark .modal-body h3{color:#c9a227}
+body.dark .modal-body .updated{color:#94a3b8}
+body.dark .modal-box::before{opacity:.08}
+body.dark .wm-logo{color:#c9a227;opacity:.07}
 
 @media(max-width:600px){
   nav{padding:10px 14px}
@@ -90,6 +122,8 @@ body.dark footer{color:#94a3b8;border-top-color:#1e293b}
   .sec{font-size:22px;margin:28px 0 18px}
   .wrap{padding:22px 16px}
   .wa-float{width:52px;height:52px;font-size:25px;bottom:14px;inset-inline-end:14px}
+  .modal-box{width:94vw;height:82vh}
+  .modal-body{padding:16px}
 }
 </style>
 </head>
@@ -203,9 +237,31 @@ body.dark footer{color:#94a3b8;border-top-color:#1e293b}
   </div>
 </section>
 
-<footer>© WxExport</footer>
+<footer>
+  © WxExport &nbsp;·&nbsp;
+  <a onclick="openLegal('privacy')" id="f-priv"></a> &nbsp;·&nbsp;
+  <a onclick="openLegal('terms')" id="f-terms"></a>
+</footer>
 
 <a class="wa-float" href="https://wa.me/6282113162112" target="_blank" aria-label="WhatsApp">💬</a>
+
+<div class="modal" id="legal" onclick="if(event.target===this)closeLegal()">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="mlogo">Wx<span>Export</span></div>
+      <button class="modal-close" onclick="closeLegal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button id="tabbtn-privacy" class="active" onclick="showTab('privacy')"></button>
+      <button id="tabbtn-terms" onclick="showTab('terms')"></button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-content active" id="tab-privacy"></div>
+      <div class="tab-content" id="tab-terms"></div>
+    </div>
+    <div class="wm-logo">Wx<span>Export</span></div>
+  </div>
+</div>
 
 <script>
 const slides = document.querySelectorAll('.slide');
@@ -247,7 +303,21 @@ en: {
   howH: "How We Work",
   how: ["Tell us the product, quantity and destination port.", "We find and verify suppliers for you.", "We arrange samples and quality checks.", "We handle documents and shipping coordination."],
   contactH: "Contact Us",
-  contactP: "Tell us what you need and we will reply with a quote."
+  contactP: "Tell us what you need and we will reply with a quote.",
+  fPriv: "Privacy Policy", fTerms: "Terms of Service",
+  tPriv: "Privacy Policy", tTerms: "Terms of Service",
+  privHTML: `<h3>What we collect</h3><p>Your name, country, email (if provided), and the product and quantity details you submit through the quote form.</p>
+<h3>How we use it</h3><p>Only to prepare and send your quote request and to respond to your inquiry.</p>
+<h3>Sharing</h3><p>We do not sell your data. Details are shared with a supplier only when needed to prepare your quote, and only with your consent.</p>
+<h3>Storage</h3><p>The form opens WhatsApp with your request. We keep only what is needed to handle your request.</p>
+<h3>Your rights</h3><p>You may ask us to view, correct or delete your data at Wailx2012@gmail.com.</p>
+<p class="updated">Last updated: December 2026</p>`,
+  termsHTML: `<h3>Our role</h3><p>WxExport is an intermediary that connects buyers with Indonesian suppliers. Prices, quality and delivery terms are agreed directly between the parties in a written contract.</p>
+<h3>No binding offer</h3><p>Information on this website is for general guidance only and does not constitute a binding offer.</p>
+<h3>Commission</h3><p>Any commission or fee is agreed in writing before any transaction takes place.</p>
+<h3>Buyer responsibility</h3><p>Buyers are responsible for verifying import regulations and requirements in their own countries.</p>
+<h3>Changes</h3><p>These terms may be updated at any time.</p>
+<p class="updated">Last updated: December 2026</p>`
 },
 id: {
   title: "Menghubungkan Pemasok Indonesia dengan Pembeli Global",
@@ -276,7 +346,21 @@ id: {
   howH: "Cara Kami Bekerja",
   how: ["Beri tahu kami produk, jumlah, dan pelabuhan tujuan.", "Kami mencari dan memverifikasi pemasok untuk Anda.", "Kami mengatur sampel dan pemeriksaan kualitas.", "Kami mengurus dokumen dan koordinasi pengiriman."],
   contactH: "Hubungi Kami",
-  contactP: "Beri tahu kami kebutuhan Anda, dan kami akan membalas dengan penawaran."
+  contactP: "Beri tahu kami kebutuhan Anda, dan kami akan membalas dengan penawaran.",
+  fPriv: "Kebijakan Privasi", fTerms: "Syarat Layanan",
+  tPriv: "Kebijakan Privasi", tTerms: "Syarat Layanan",
+  privHTML: `<h3>Data yang kami kumpulkan</h3><p>Nama, negara, email (jika diberikan), serta detail produk dan jumlah yang Anda kirim melalui formulir penawaran.</p>
+<h3>Penggunaan data</h3><p>Hanya untuk menyiapkan dan mengirim permintaan penawaran Anda serta menanggapi pertanyaan Anda.</p>
+<h3>Pembagian data</h3><p>Kami tidak menjual data Anda. Detail hanya dibagikan kepada pemasok bila diperlukan untuk menyiapkan penawaran, dan dengan persetujuan Anda.</p>
+<h3>Penyimpanan</h3><p>Formulir membuka WhatsApp dengan permintaan Anda. Kami hanya menyimpan yang diperlukan untuk menangani permintaan Anda.</p>
+<h3>Hak Anda</h3><p>Anda dapat meminta kami melihat, memperbaiki, atau menghapus data Anda di Wailx2012@gmail.com.</p>
+<p class="updated">Terakhir diperbarui: Desember 2026</p>`,
+  termsHTML: `<h3>Peran kami</h3><p>WxExport adalah perantara yang menghubungkan pembeli dengan pemasok Indonesia. Harga, kualitas, dan ketentuan pengiriman disepakati langsung antara para pihak dalam kontrak tertulis.</p>
+<h3>Bukan penawaran mengikat</h3><p>Informasi di situs ini hanya untuk panduan umum dan bukan merupakan penawaran yang mengikat.</p>
+<h3>Komisi</h3><p>Setiap komisi atau biaya disepakati secara tertulis sebelum transaksi dilakukan.</p>
+<h3>Tanggung jawab pembeli</h3><p>Pembeli bertanggung jawab memverifikasi peraturan dan persyaratan impor di negaranya sendiri.</p>
+<h3>Perubahan</h3><p>Ketentuan ini dapat diperbarui sewaktu-waktu.</p>
+<p class="updated">Terakhir diperbarui: Desember 2026</p>`
 },
 ar: {
   title: "نربط الموردين الإندونيسيين بالمشترين حول العالم",
@@ -305,9 +389,43 @@ ar: {
   howH: "كيف نعمل",
   how: ["أخبرنا بالمنتج والكمية وميناء الوصول.", "نبحث عن الموردين ونتحقق منهم لصالحك.", "ننظم العينات وفحوصات الجودة.", "نتولى المستندات وتنسيق الشحن."],
   contactH: "تواصل معنا",
-  contactP: "أخبرنا بما تحتاجه وسنرد عليك بعرض سعر."
+  contactP: "أخبرنا بما تحتاجه وسنرد عليك بعرض سعر.",
+  fPriv: "سياسة الخصوصية", fTerms: "شروط الخدمة",
+  tPriv: "سياسة الخصوصية", tTerms: "شروط الخدمة",
+  privHTML: `<h3>البيانات التي نجمعها</h3><p>الاسم والدولة والبريد الإلكتروني (إن أدخلته)، وتفاصيل المنتج والكمية التي ترسلها عبر نموذج طلب العرض.</p>
+<h3>كيف نستخدمها</h3><p>فقط لإعداد طلب العرض الخاص بك وإرساله، والرد على استفسارك.</p>
+<h3>المشاركة</h3><p>نحن لا نبيع بياناتك. تُشارك التفاصيل مع المورد فقط عند الحاجة لإعداد العرض، وبموافقتك.</p>
+<h3>التخزين</h3><p>يفتح النموذج واتساب برسالتك. نحتفظ فقط بما هو لازم لمعالجة طلبك.</p>
+<h3>حقوقك</h3><p>يمكنك أن تطلب منا الاطلاع على بياناتك أو تصحيحها أو حذفها عبر Wailx2012@gmail.com.</p>
+<p class="updated">آخر تحديث: ديسمبر 2026</p>`,
+  termsHTML: `<h3>دورنا</h3><p>WxExport وسيط يربط المشترين بالموردين الإندونيسيين. تُتفق الأسعار والجودة وشروط التسليم مباشرة بين الأطراف في عقد مكتوب.</p>
+<h3>ليس عرضاً ملزماً</h3><p>المعلومات في هذا الموقع للإرشاد العام فقط، ولا تشكل عرضاً ملزماً.</p>
+<h3>العمولة</h3><p>تُتفق أي عمولة أو رسوم كتابياً قبل إتمام أي معاملة.</p>
+<h3>مسؤولية المشتري</h3><p>المشتري مسؤول عن التحقق من أنظمة الاستيراد ومتطلباته في بلده.</p>
+<h3>التعديلات</h3><p>يجوز تحديث هذه الشروط في أي وقت.</p>
+<p class="updated">آخر تحديث: ديسمبر 2026</p>`
 }
 };
+
+let currentLang = 'en';
+
+function openLegal(tab) {
+  document.getElementById('legal').classList.add('open');
+  showTab(tab);
+}
+
+function closeLegal() {
+  document.getElementById('legal').classList.remove('open');
+}
+
+function showTab(tab) {
+  ['privacy','terms'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    document.getElementById('tabbtn-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
 
 function applyTheme(t) {
   document.body.classList.toggle('dark', t === 'dark');
@@ -328,6 +446,7 @@ function sendQuote(e) {
 }
 
 function setLang(l) {
+  currentLang = l;
   const d = T[l];
   const set = (id, v) => document.getElementById(id).textContent = v;
   document.documentElement.lang = l;
@@ -365,6 +484,12 @@ function setLang(l) {
   set('t-how-h', d.howH);
   set('t-contact-h', d.contactH);
   set('t-contact-p', d.contactP);
+  set('f-priv', d.fPriv);
+  set('f-terms', d.fTerms);
+  set('tabbtn-privacy', d.tPriv);
+  set('tabbtn-terms', d.tTerms);
+  document.getElementById('tab-privacy').innerHTML = d.privHTML;
+  document.getElementById('tab-terms').innerHTML = d.termsHTML;
   document.getElementById('stats').innerHTML = d.stats.map(s => `<div>${s}</div>`).join('');
   document.getElementById('t-how').innerHTML = d.how.map((x, i) => `<li><span class="num">${i + 1}</span><span>${x}</span></li>`).join('');
   document.querySelectorAll('.lang button').forEach(b => b.classList.remove('active'));
