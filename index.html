@@ -3,66 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WxExport - Indonesian Export Intermediary</title>
+<title>WxExport</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;color:#222;background:#fff;line-height:1.7}
-.wrap{max-width:900px;margin:0 auto;padding:20px}
-.lang{text-align:center;margin:10px 0}
-.lang button{margin:0 4px;padding:6px 14px;border:1px solid #2b4c7e;background:#fff;color:#2b4c7e;border-radius:6px;cursor:pointer}
-.lang button.active{background:#2b4c7e;color:#fff}
-.hero{width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin:10px 0}
-h1{color:#2b4c7e;text-align:center;margin-bottom:4px}
-h2{color:#2b4c7e;border-bottom:2px solid #e5e5e5;padding-bottom:6px;margin-top:36px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
-.card{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fafafa}
-.card img{width:100%;height:180px;object-fit:cover;background:#eee}
-.card div{padding:14px}
-.card h3{margin:0 0 6px;color:#2b4c7e}
-.btn{display:inline-block;margin-top:14px;padding:10px 20px;background:#2b4c7e;color:#fff;border-radius:6px;text-decoration:none}
-.contact{text-align:center;color:#555}
-footer{text-align:center;color:#888;font-size:13px;margin:40px 0 10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff;line-height:1.6}
+nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#c9a227}
+.lang button{margin-left:6px;padding:6px 12px;border:1px solid #c9a227;background:transparent;color:#fff;border-radius:6px;cursor:pointer;font-size:14px}
+.lang button.active{background:#c9a227;color:#1f3a5f}
+.hero{position:relative;min-height:440px;background:url('hero.jpg') center/cover no-repeat #1f3a5f;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(15,30,50,.55)}
+.hero-inner{position:relative;max-width:760px;padding:30px 20px}
+.hero h1{font-size:36px;margin:0 0 14px;line-height:1.25}
+.hero p{font-size:18px;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:bold;margin:6px}
+.btn-gold{background:#c9a227;color:#1f3a5f}
+.btn-wa{background:#25d366;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:#f7f8fa;border-bottom:1px solid #e5e7eb}
+.stats div{padding:22px 12px;text-align:center;font-weight:bold;color:#1f3a5f;border-inline-end:1px solid #e5e7eb}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 20px}
+.sec{text-align:center;color:#1f3a5f;font-size:26px;margin:36px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.card img{width:100%;height:200px;object-fit:cover;background:#eee}
+.card-body{padding:18px}
+.card h3{margin:0 0 8px;color:#1f3a5f;font-size:19px}
+.card p{margin:0;color:#444;font-size:15px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{background:#f7f8fa;border-radius:12px;padding:22px 18px;color:#333}
+.num{display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#c9a227;color:#1f3a5f;font-weight:bold;margin-bottom:10px}
+.contact-box{background:#1f3a5f;color:#fff;border-radius:12px;padding:36px 24px;text-align:center}
+.contact-box h2{margin:0 0 10px;color:#c9a227}
+.contact-box p{margin:0 0 18px;opacity:.95}
+.mail{font-size:15px;opacity:.85}
+footer{text-align:center;color:#777;font-size:13px;padding:30px 0;border-top:1px solid #e5e7eb;margin-top:40px}
+@media(max-width:600px){.hero h1{font-size:26px}.logo{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="lang">
-<button onclick="setLang('en')" id="btn-en">English</button>
-<button onclick="setLang('id')" id="btn-id">Bahasa Indonesia</button>
-<button onclick="setLang('ar')" id="btn-ar">العربية</button>
-</div>
 
-<img class="hero" src="hero.jpg" alt="Indonesian export">
-<h1 id="t-title"></h1>
-<p id="t-intro" style="text-align:center"></p>
-<p style="text-align:center"><a class="btn" href="#contact" id="t-cta"></a></p>
+<nav>
+  <div class="logo">Wx<span>Export</span></div>
+  <div class="lang">
+    <button onclick="setLang('en')" id="btn-en">English</button>
+    <button onclick="setLang('id')" id="btn-id">Bahasa Indonesia</button>
+    <button onclick="setLang('ar')" id="btn-ar">العربية</button>
+  </div>
+</nav>
 
-<h2 id="t-prod-h"></h2>
-<div class="cards">
-  <div class="card"><img src="spices50K.webp" alt="Spices"><div><h3 id="t-sp-h"></h3><p id="t-sp-p"></p></div></div>
-  <div class="card"><img src="coffee50K.webp" alt="Green coffee"><div><h3 id="t-cf-h"></h3><p id="t-cf-p"></p></div></div>
-  <div class="card"><img src="cocoa50K.webp" alt="Cocoa"><div><h3 id="t-co-h"></h3><p id="t-co-p"></p></div></div>
-  <div class="card"><img src="rubber50K.webp" alt="Natural rubber"><div><h3 id="t-ru-h"></h3><p id="t-ru-p"></p></div></div>
-  <div class="card"><img src="batik50K.webp" alt="Batik and textiles"><div><h3 id="t-bt-h"></h3><p id="t-bt-p"></p></div></div>
-  <div class="card"><img src="footwear50K.webp" alt="Footwear"><div><h3 id="t-fw-h"></h3><p id="t-fw-p"></p></div></div>
-</div>
+<header class="hero">
+  <div class="hero-inner">
+    <h1 id="t-title"></h1>
+    <p id="t-intro"></p>
+    <a class="btn btn-gold" href="#contact" id="t-cta"></a>
+  </div>
+</header>
 
-<h2 id="t-how-h"></h2>
-<ol id="t-how"></ol>
+<div class="stats" id="stats"></div>
 
-<h2 id="contact-h"></h2>
-<p class="contact" id="contact">
-WhatsApp: +62 821-1316-2112 | Email: Wailx2012@gmail.com
-</p>
+<section class="wrap" id="products">
+  <h2 class="sec" id="t-prod-h"></h2>
+  <div class="cards">
+    <div class="card"><img src="spices50K.webp" alt="Spices"><div class="card-body"><h3 id="t-sp-h"></h3><p id="t-sp-p"></p></div></div>
+    <div class="card"><img src="coffee50K.webp" alt="Green coffee"><div class="card-body"><h3 id="t-cf-h"></h3><p id="t-cf-p"></p></div></div>
+    <div class="card"><img src="cocoa50K.webp" alt="Cocoa"><div class="card-body"><h3 id="t-co-h"></h3><p id="t-co-p"></p></div></div>
+    <div class="card"><img src="rubber50K.webp" alt="Natural rubber"><div class="card-body"><h3 id="t-ru-h"></h3><p id="t-ru-p"></p></div></div>
+    <div class="card"><img src="batik50K.webp" alt="Batik and textiles"><div class="card-body"><h3 id="t-bt-h"></h3><p id="t-bt-p"></p></div></div>
+    <div class="card"><img src="footwear50K.webp" alt="Footwear"><div class="card-body"><h3 id="t-fw-h"></h3><p id="t-fw-p"></p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="sec" id="t-how-h"></h2>
+  <ol class="steps" id="t-how"></ol>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="contact-box">
+    <h2 id="t-contact-h"></h2>
+    <p id="t-contact-p"></p>
+    <a class="btn btn-wa" href="https://wa.me/6282113162112" target="_blank" id="t-wa"></a>
+    <p class="mail">Wailx2012@gmail.com</p>
+  </div>
+</section>
 
 <footer>© WxExport</footer>
-</div>
 
 <script>
 const T = {
 en: {
-  title: "WxExport: Connecting Indonesian Suppliers with Global Buyers",
+  title: "Connecting Indonesian Suppliers with Global Buyers",
   intro: "We help international buyers find trusted Indonesian suppliers for spices, green coffee, cocoa, natural rubber, batik and textiles, and footwear.",
   cta: "Request a Quote",
+  wa: "Chat on WhatsApp",
+  stats: ["Verified suppliers", "Quality checks before shipping", "Documents and shipping", "3 languages"],
   prodH: "Our Products",
   spH: "Spices", spP: "Cinnamon, black pepper, cloves, nutmeg and vanilla from verified Indonesian farms and processors.",
   cfH: "Green Coffee", cfP: "Green coffee beans from Indonesian growers, selected for quality and consistency.",
@@ -72,12 +108,15 @@ en: {
   fwH: "Footwear", fwP: "Leather and sneaker footwear from Indonesian factories, sourced for international brands and buyers.",
   howH: "How We Work",
   how: ["Tell us the product, quantity and destination port.", "We find and verify suppliers for you.", "We arrange samples and quality checks.", "We handle documents and shipping coordination."],
-  contactH: "Contact Us"
+  contactH: "Contact Us",
+  contactP: "Tell us what you need and we will reply with a quote."
 },
 id: {
-  title: "WxExport: Menghubungkan Pemasok Indonesia dengan Pembeli Global",
+  title: "Menghubungkan Pemasok Indonesia dengan Pembeli Global",
   intro: "Kami membantu pembeli internasional menemukan pemasok Indonesia yang terpercaya untuk rempah-rempah, kopi hijau, kakao, karet alam, batik dan tekstil, serta alas kaki.",
   cta: "Minta Penawaran",
+  wa: "Chat di WhatsApp",
+  stats: ["Pemasok terverifikasi", "Pemeriksaan kualitas sebelum pengiriman", "Dokumen dan pengiriman", "3 bahasa"],
   prodH: "Produk Kami",
   spH: "Rempah-rempah", spP: "Kayu manis, lada hitam, cengkih, pala, dan vanili dari petani dan pengolah Indonesia yang terverifikasi.",
   cfH: "Kopi Hijau", cfP: "Biji kopi hijau dari petani Indonesia, dipilih berdasarkan kualitas dan konsistensi.",
@@ -87,12 +126,15 @@ id: {
   fwH: "Alas Kaki", fwP: "Sepatu kulit dan sepatu kets dari pabrik Indonesia, dipasok untuk merek dan pembeli internasional.",
   howH: "Cara Kami Bekerja",
   how: ["Beri tahu kami produk, jumlah, dan pelabuhan tujuan.", "Kami mencari dan memverifikasi pemasok untuk Anda.", "Kami mengatur sampel dan pemeriksaan kualitas.", "Kami mengurus dokumen dan koordinasi pengiriman."],
-  contactH: "Hubungi Kami"
+  contactH: "Hubungi Kami",
+  contactP: "Beri tahu kami kebutuhan Anda, dan kami akan membalas dengan penawaran."
 },
 ar: {
-  title: "WxExport: نربط الموردين الإندونيسيين بالمشترين حول العالم",
+  title: "نربط الموردين الإندونيسيين بالمشترين حول العالم",
   intro: "نساعد المشترين الدوليين في العثور على موردين إندونيسيين موثوقين للتوابل والقهوة الخضراء والكاكاو والمطاط الطبيعي والباتيك والمنسوجات والأحذية.",
   cta: "اطلب عرض سعر",
+  wa: "تواصل عبر واتساب",
+  stats: ["موردون موثوقون", "فحوصات جودة قبل الشحن", "مستندات وشحن", "ثلاث لغات"],
   prodH: "منتجاتنا",
   spH: "التوابل", spP: "القرفة والفلفل الأسود والقرنفل وجوزة الطيب والفانيليا من مزارعين ومصانع إندونيسية موثوقة.",
   cfH: "القهوة الخضراء", cfP: "حبوب قهوة خضراء من مزارعين إندونيسيين، مختارة بعناية من حيث الجودة والثبات.",
@@ -102,34 +144,33 @@ ar: {
   fwH: "الأحذية", fwP: "أحذية جلدية وأحذية رياضية من مصانع إندونيسية، تُوفَّر للعلامات والمشترين الدوليين.",
   howH: "كيف نعمل",
   how: ["أخبرنا بالمنتج والكمية وميناء الوصول.", "نبحث عن الموردين ونتحقق منهم لصالحك.", "ننظم العينات وفحوصات الجودة.", "نتولى المستندات وتنسيق الشحن."],
-  contactH: "تواصل معنا"
+  contactH: "تواصل معنا",
+  contactP: "أخبرنا بما تحتاجه وسنرد عليك بعرض سعر."
 }
 };
 
 function setLang(l) {
   const d = T[l];
+  const set = (id, v) => document.getElementById(id).textContent = v;
   document.documentElement.lang = l;
   document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
-  document.title = d.title;
-  document.getElementById('t-title').textContent = d.title;
-  document.getElementById('t-intro').textContent = d.intro;
-  document.getElementById('t-cta').textContent = d.cta;
-  document.getElementById('t-prod-h').textContent = d.prodH;
-  document.getElementById('t-sp-h').textContent = d.spH;
-  document.getElementById('t-sp-p').textContent = d.spP;
-  document.getElementById('t-cf-h').textContent = d.cfH;
-  document.getElementById('t-cf-p').textContent = d.cfP;
-  document.getElementById('t-co-h').textContent = d.coH;
-  document.getElementById('t-co-p').textContent = d.coP;
-  document.getElementById('t-ru-h').textContent = d.ruH;
-  document.getElementById('t-ru-p').textContent = d.ruP;
-  document.getElementById('t-bt-h').textContent = d.btH;
-  document.getElementById('t-bt-p').textContent = d.btP;
-  document.getElementById('t-fw-h').textContent = d.fwH;
-  document.getElementById('t-fw-p').textContent = d.fwP;
-  document.getElementById('t-how-h').textContent = d.howH;
-  document.getElementById('t-how').innerHTML = d.how.map(x => `<li>${x}</li>`).join('');
-  document.getElementById('contact-h').textContent = d.contactH;
+  document.title = "WxExport - " + d.title;
+  set('t-title', d.title);
+  set('t-intro', d.intro);
+  set('t-cta', d.cta);
+  set('t-wa', d.wa);
+  set('t-prod-h', d.prodH);
+  set('t-sp-h', d.spH); set('t-sp-p', d.spP);
+  set('t-cf-h', d.cfH); set('t-cf-p', d.cfP);
+  set('t-co-h', d.coH); set('t-co-p', d.coP);
+  set('t-ru-h', d.ruH); set('t-ru-p', d.ruP);
+  set('t-bt-h', d.btH); set('t-bt-p', d.btP);
+  set('t-fw-h', d.fwH); set('t-fw-p', d.fwP);
+  set('t-how-h', d.howH);
+  set('t-contact-h', d.contactH);
+  set('t-contact-p', d.contactP);
+  document.getElementById('stats').innerHTML = d.stats.map(s => `<div>${s}</div>`).join('');
+  document.getElementById('t-how').innerHTML = d.how.map((x, i) => `<li><span class="num">${i + 1}</span>${x}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b => b.classList.remove('active'));
   document.getElementById('btn-' + l).classList.add('active');
 }
