@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wxexport.github.io/sitemap.xml
