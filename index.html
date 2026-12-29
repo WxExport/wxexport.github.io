@@ -72,18 +72,18 @@ footer a{color:#1f3a5f;cursor:pointer;text-decoration:underline}
 .modal-tabs{position:relative;z-index:2;display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid #e5e7eb;background:#f7f8fa}
 .modal-tabs button{border:0;background:transparent;padding:10px 14px;font-size:15px;color:#1f3a5f;cursor:pointer;border-bottom:3px solid transparent;font-weight:bold}
 .modal-tabs button.active{border-bottom-color:#c9a227}
-.modal-body{position:relative;z-index:1;flex:1;overflow-y:auto;padding:20px 24px;color:#333;font-size:15px;line-height:1.7}
+.modal-body{position:relative;flex:1;overflow-y:auto;padding:20px 24px;color:#333;font-size:15px;line-height:1.7}
 .modal-body h3{color:#1f3a5f;font-size:17px;margin:18px 0 6px}
 .modal-body h3:first-child{margin-top:0}
 .modal-body p{margin:0 0 8px}
-.tab-content{display:none}
+.tab-content{display:none;position:relative;z-index:1}
 .tab-content.active{display:block}
 .modal-body .updated{color:#777;font-size:13px;margin-top:20px}
 
-/* Centered watermark: shield with lock + brand name */
-.wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;z-index:0;opacity:.08}
-.wm svg{width:clamp(180px,42%,320px);height:auto;display:block}
-.wm-brand{font-size:clamp(28px,5vw,44px);font-weight:bold;letter-spacing:2px;color:#1f3a5f;white-space:nowrap}
+/* Centered watermark inside the text area (below header and tabs, never clipped) */
+.wm{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;z-index:0;opacity:.08}
+.wm svg{width:clamp(140px,30%,210px);height:auto;display:block}
+.wm-brand{font-size:clamp(32px,6vw,52px);font-weight:bold;letter-spacing:2px;color:#1f3a5f;white-space:nowrap}
 .wm-brand span{color:#c9a227}
 
 /* Dark mode */
@@ -259,20 +259,20 @@ body.dark .wm-brand{color:#cbd5e1}
       <button id="tabbtn-terms" onclick="showTab('terms')"></button>
     </div>
     <div class="modal-body">
+      <div class="wm" aria-hidden="true">
+        <svg viewBox="0 0 200 220" fill="none" stroke="#c9a227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="100" cy="110" r="96" stroke-width="1.5" stroke-dasharray="4 8"/>
+          <circle cx="100" cy="110" r="82" stroke-width="1" stroke-dasharray="2 6"/>
+          <path d="M100 22 L168 48 V110 C168 156 138 186 100 200 C62 186 32 156 32 110 V48 Z"/>
+          <rect x="74" y="104" width="52" height="42" rx="6"/>
+          <path d="M86 104 V90 a14 14 0 0 1 28 0 V104"/>
+          <circle cx="100" cy="122" r="4"/>
+          <path d="M100 126 V136"/>
+        </svg>
+        <div class="wm-brand">Wx<span>Export</span></div>
+      </div>
       <div class="tab-content active" id="tab-privacy"></div>
       <div class="tab-content" id="tab-terms"></div>
-    </div>
-    <div class="wm" aria-hidden="true">
-      <svg viewBox="0 0 200 220" fill="none" stroke="#c9a227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="100" cy="110" r="96" stroke-width="1.5" stroke-dasharray="4 8"/>
-        <circle cx="100" cy="110" r="82" stroke-width="1" stroke-dasharray="2 6"/>
-        <path d="M100 22 L168 48 V110 C168 156 138 186 100 200 C62 186 32 156 32 110 V48 Z"/>
-        <rect x="74" y="104" width="52" height="42" rx="6"/>
-        <path d="M86 104 V90 a14 14 0 0 1 28 0 V104"/>
-        <circle cx="100" cy="122" r="4"/>
-        <path d="M100 126 V136"/>
-      </svg>
-      <div class="wm-brand">Wx<span>Export</span></div>
     </div>
   </div>
 </div>
