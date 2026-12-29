@@ -38,6 +38,8 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
 .card img{width:100%;height:200px;object-fit:cover;background:#eee}
 .card-body{padding:18px}
+.icon{width:44px;height:44px;border-radius:50%;background:#f7f0dc;color:#1f3a5f;display:flex;align-items:center;justify-content:center;margin-bottom:10px;border:1px solid #c9a227}
+.icon svg{width:24px;height:24px;stroke:#1f3a5f;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card h3{margin:0 0 8px;color:#1f3a5f;font-size:19px}
 .card p{margin:0;color:#444;font-size:15px}
 .quote-box{max-width:640px;margin:0 auto;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:12px;padding:28px}
@@ -47,8 +49,8 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .quote-box textarea{min-height:90px;resize:vertical}
 .quote-box .btn{width:100%;margin-top:20px}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.steps li{background:#f7f8fa;border-radius:12px;padding:22px 18px;color:#333}
-.num{display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#c9a227;color:#1f3a5f;font-weight:bold;margin-bottom:10px}
+.steps li{display:flex;align-items:flex-start;gap:6px;background:#f7f8fa;border-radius:12px;padding:22px 18px;color:#333}
+.num{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#c9a227;color:#1f3a5f;font-weight:bold}
 .contact-box{background:#1f3a5f;color:#fff;border-radius:12px;padding:36px 24px;text-align:center}
 .contact-box h2{margin:0 0 10px;color:#c9a227}
 .contact-box p{margin:0 0 18px;opacity:.95}
@@ -67,6 +69,8 @@ body.dark .about-intro,body.dark .card p,body.dark .about-card p,body.dark .quot
 body.dark .about-card,body.dark .steps li,body.dark .quote-box{background:#1e293b;border-color:#334155}
 body.dark .card{background:#1e293b;border-color:#334155}
 body.dark .steps li{color:#e2e8f0}
+body.dark .icon{background:#334155;border-color:#c9a227}
+body.dark .icon svg{stroke:#c9a227}
 body.dark .quote-box input,body.dark .quote-box select,body.dark .quote-box textarea{background:#0f172a;color:#e2e8f0;border-color:#334155}
 body.dark .contact-box{background:#162a4a}
 body.dark footer{color:#94a3b8;border-top-color:#1e293b}
@@ -131,15 +135,15 @@ body.dark footer{color:#94a3b8;border-top-color:#1e293b}
 <section class="wrap" id="products">
   <h2 class="sec" id="t-prod-h"></h2>
   <div class="cards">
-    <div class="card"><img src="spices50K.webp" alt="Spices"><div class="card-body"><h3 id="t-sp-h"></h3><p id="t-sp-p"></p></div></div>
-    <div class="card"><img src="coffee50K.webp" alt="Green coffee"><div class="card-body"><h3 id="t-cf-h"></h3><p id="t-cf-p"></p></div></div>
-    <div class="card"><img src="cocoa50K.webp" alt="Cocoa"><div class="card-body"><h3 id="t-co-h"></h3><p id="t-co-p"></p></div></div>
-    <div class="card"><img src="rubber50K.webp" alt="Natural rubber"><div class="card-body"><h3 id="t-ru-h"></h3><p id="t-ru-p"></p></div></div>
-    <div class="card"><img src="batik50K.webp" alt="Batik and textiles"><div class="card-body"><h3 id="t-bt-h"></h3><p id="t-bt-p"></p></div></div>
-    <div class="card"><img src="footwear50K.webp" alt="Footwear"><div class="card-body"><h3 id="t-fw-h"></h3><p id="t-fw-p"></p></div></div>
-    <div class="card"><img src="vco50K.webp" alt="Virgin coconut oil"><div class="card-body"><h3 id="t-vc-h"></h3><p id="t-vc-p"></p></div></div>
-    <div class="card"><img src="wood50K.webp" alt="Wood and furniture"><div class="card-body"><h3 id="t-wd-h"></h3><p id="t-wd-p"></p></div></div>
-    <div class="card"><img src="bags50K.webp" alt="Leather and industrial bags"><div class="card-body"><h3 id="t-lb-h"></h3><p id="t-lb-p"></p></div></div>
+    <div class="card"><img src="spices50K.webp" alt="Spices"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div><h3 id="t-sp-h"></h3><p id="t-sp-p"></p></div></div>
+    <div class="card"><img src="coffee50K.webp" alt="Green coffee"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></div><h3 id="t-cf-h"></h3><p id="t-cf-p"></p></div></div>
+    <div class="card"><img src="cocoa50K.webp" alt="Cocoa"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="8"/><path d="M12 4v16"/></svg></div><h3 id="t-co-h"></h3><p id="t-co-p"></p></div></div>
+    <div class="card"><img src="rubber50K.webp" alt="Natural rubber"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><h3 id="t-ru-h"></h3><p id="t-ru-p"></p></div></div>
+    <div class="card"><img src="batik50K.webp" alt="Batik and textiles"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3-2 2a2 2 0 0 1-4 0z"/></svg></div><h3 id="t-bt-h"></h3><p id="t-bt-p"></p></div></div>
+    <div class="card"><img src="footwear50K.webp" alt="Footwear"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 15c3 0 5-1 7-4l2 1c1 2 3 3 5 3h4v2H3z"/></svg></div><h3 id="t-fw-h"></h3><p id="t-fw-p"></p></div></div>
+    <div class="card"><img src="vco50K.webp" alt="Virgin coconut oil"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/></svg></div><h3 id="t-vc-h"></h3><p id="t-vc-p"></p></div></div>
+    <div class="card"><img src="wood50K.webp" alt="Wood and furniture"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg></div><h3 id="t-wd-h"></h3><p id="t-wd-p"></p></div></div>
+    <div class="card"><img src="bags50K.webp" alt="Leather and industrial bags"><div class="card-body"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h3 id="t-lb-h"></h3><p id="t-lb-p"></p></div></div>
   </div>
 </section>
 
@@ -362,7 +366,7 @@ function setLang(l) {
   set('t-contact-h', d.contactH);
   set('t-contact-p', d.contactP);
   document.getElementById('stats').innerHTML = d.stats.map(s => `<div>${s}</div>`).join('');
-  document.getElementById('t-how').innerHTML = d.how.map((x, i) => `<li><span class="num">${i + 1}</span>${x}</li>`).join('');
+  document.getElementById('t-how').innerHTML = d.how.map((x, i) => `<li><span class="num">${i + 1}</span><span>${x}</span></li>`).join('');
   document.querySelectorAll('.lang button').forEach(b => b.classList.remove('active'));
   document.getElementById('btn-' + l).classList.add('active');
 }
