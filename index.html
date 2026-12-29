@@ -4,6 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WxExport</title>
+<meta name="description" content="WxExport connects international buyers with trusted Indonesian suppliers of spices, green coffee, cocoa, natural rubber, batik, footwear, virgin coconut oil, wood furniture and leather bags.">
+<meta name="keywords" content="Indonesian exporter, Indonesia export intermediary, Indonesian spices, green coffee Indonesia, cocoa Indonesia, natural rubber Indonesia, batik export, virgin coconut oil Indonesia, Indonesian furniture, leather bags Indonesia, sourcing agent Indonesia">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wxexport.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WxExport">
+<meta property="og:title" content="WxExport: Connecting Indonesian Suppliers with Global Buyers">
+<meta property="og:description" content="Trusted Indonesian suppliers for spices, green coffee, cocoa, natural rubber, batik, footwear, virgin coconut oil, wood furniture and leather bags.">
+<meta property="og:url" content="https://wxexport.github.io/">
+<meta property="og:image" content="https://wxexport.github.io/slide1.webp">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "WxExport",
+  "url": "https://wxexport.github.io/",
+  "description": "WxExport connects international buyers with trusted Indonesian suppliers of spices, green coffee, cocoa, natural rubber, batik, footwear, virgin coconut oil, wood furniture and leather bags.",
+  "email": "Wailx2012@gmail.com",
+  "telephone": "+62-821-1316-2112",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jakarta",
+    "addressCountry": "ID"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+62-821-1316-2112",
+    "contactType": "sales",
+    "availableLanguage": ["English", "Indonesian", "Arabic"]
+  }
+}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff;line-height:1.6;transition:background .3s,color .3s}
@@ -292,6 +326,7 @@ setInterval(() => {
 const T = {
 en: {
   title: "Connecting Indonesian Suppliers with Global Buyers",
+  metaDesc: "WxExport connects international buyers with trusted Indonesian suppliers of spices, green coffee, cocoa, natural rubber, batik, footwear, virgin coconut oil, wood furniture and leather bags.",
   intro: "We help international buyers find trusted Indonesian suppliers for spices, green coffee, cocoa, natural rubber, batik and textiles, footwear, virgin coconut oil, wood and furniture, and leather bags.",
   cta: "Request a Quote",
   wa: "Chat on WhatsApp",
@@ -335,6 +370,7 @@ en: {
 },
 id: {
   title: "Menghubungkan Pemasok Indonesia dengan Pembeli Global",
+  metaDesc: "WxExport menghubungkan pembeli internasional dengan pemasok Indonesia yang terpercaya untuk rempah-rempah, kopi hijau, kakao, karet alam, batik, alas kaki, minyak kelapa murni, furnitur kayu, dan tas kulit.",
   intro: "Kami membantu pembeli internasional menemukan pemasok Indonesia yang terpercaya untuk rempah-rempah, kopi hijau, kakao, karet alam, batik dan tekstil, alas kaki, minyak kelapa murni, kayu dan furnitur, serta tas kulit.",
   cta: "Minta Penawaran",
   wa: "Chat di WhatsApp",
@@ -378,6 +414,7 @@ id: {
 },
 ar: {
   title: "نربط الموردين الإندونيسيين بالمشترين حول العالم",
+  metaDesc: "تربط WxExport المشترين الدوليين بموردين إندونيسيين موثوقين للتوابل والقهوة الخضراء والكاكاو والمطاط الطبيعي والباتيك والأحذية وزيت جوز الهند البكر والأثاث الخشبي والحقائب الجلدية.",
   intro: "نساعد المشترين الدوليين في العثور على موردين إندونيسيين موثوقين للتوابل والقهوة الخضراء والكاكاو والمطاط الطبيعي والباتيك والمنسوجات والأحذية وزيت جوز الهند البكر والأخشاب والأثاث والحقائب الجلدية.",
   cta: "اطلب عرض سعر",
   wa: "تواصل عبر واتساب",
@@ -460,9 +497,14 @@ function sendQuote(e) {
 function setLang(l) {
   const d = T[l];
   const set = (id, v) => document.getElementById(id).textContent = v;
+  const meta = (sel, v) => document.querySelector(sel).setAttribute('content', v);
   document.documentElement.lang = l;
   document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
   document.title = "WxExport - " + d.title;
+  meta('meta[name="description"]', d.metaDesc);
+  meta('meta[property="og:title"]', "WxExport - " + d.title);
+  meta('meta[property="og:description"]', d.metaDesc);
+  meta('meta[property="og:locale"]', l === 'ar' ? 'ar_AR' : (l === 'id' ? 'id_ID' : 'en_US'));
   set('t-title', d.title);
   set('t-intro', d.intro);
   set('t-cta', d.cta);
