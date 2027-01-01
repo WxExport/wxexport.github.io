@@ -166,7 +166,7 @@ body.dark .wm-brand{color:#cbd5e1}
 </head>
 <body>
 
-<nav dir="ltr">
+<nav id="topbar" dir="ltr">
   <div class="logo">Wx<span>Export</span></div>
   <div class="tools">
     <div class="lang">
@@ -177,6 +177,8 @@ body.dark .wm-brand{color:#cbd5e1}
     <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Theme">🌙</button>
   </div>
 </nav>
+
+<div id="page">
 
 <header class="hero">
   <div class="slide" style="background-image:url('slide1.webp')"></div>
@@ -280,6 +282,8 @@ body.dark .wm-brand{color:#cbd5e1}
   <a onclick="openLegal('terms')" id="f-terms"></a>
 </footer>
 
+</div>
+
 <a class="wa-float" href="https://wa.me/6282113162112" target="_blank" aria-label="WhatsApp">💬</a>
 
 <div class="modal" id="legal" onclick="if(event.target===this)closeLegal()">
@@ -334,7 +338,7 @@ en: {
   aH: "About Us",
   aIntro: "WxExport is run by Wail, an administration and advertising professional with over 15 years of experience in international trade, logistics coordination and project management, based in Jakarta.",
   a1H: "Experience", a1P: "Over 15 years in administration, advertising and public relations, including ten years leading a department at an international distributor.",
-  a2H: "Sustainable Agriculture", a2P: "Certified in Sustainable Agricultural Land Management from the University of Florida, applied to sourcing agricultural products.",
+  a2H: "Sustainable Agriculture", a2P: "Certified in Sustainable Agricultural Land Management from the University of Florida, applied to sourcing agricultural products, which helps us select trusted, high-quality products.",
   a3H: "Project Management", a3P: "Google Certificate in Agile Project Management, with a focus on clear timelines, communication and delivery on schedule.",
   prodH: "Our Products",
   spH: "Spices", spP: "Cinnamon, black pepper, cloves, nutmeg and vanilla from verified Indonesian farms and processors.",
@@ -378,7 +382,7 @@ id: {
   aH: "Tentang Kami",
   aIntro: "WxExport dikelola oleh Wail, profesional administrasi dan periklanan dengan pengalaman lebih dari 15 tahun di bidang perdagangan internasional, koordinasi logistik, dan manajemen proyek, berbasis di Jakarta.",
   a1H: "Pengalaman", a1P: "Lebih dari 15 tahun di bidang administrasi, periklanan, dan hubungan masyarakat, termasuk sepuluh tahun memimpin departemen di distributor internasional.",
-  a2H: "Pertanian Berkelanjutan", a2P: "Bersertifikat Manajemen Lahan Pertanian Berkelanjutan dari University of Florida, diterapkan dalam pengadaan produk pertanian.",
+  a2H: "Pertanian Berkelanjutan", a2P: "Bersertifikat Manajemen Lahan Pertanian Berkelanjutan dari University of Florida, diterapkan dalam pengadaan produk pertanian, yang membantu kami memilih produk yang terpercaya dan berkualitas tinggi.",
   a3H: "Manajemen Proyek", a3P: "Sertifikat Google dalam Manajemen Proyek Agile, dengan fokus pada jadwal yang jelas, komunikasi, dan pengiriman tepat waktu.",
   prodH: "Produk Kami",
   spH: "Rempah-rempah", spP: "Kayu manis, lada hitam, cengkih, pala, dan vanili dari petani dan pengolah Indonesia yang terverifikasi.",
@@ -422,7 +426,7 @@ ar: {
   aH: "من نحن",
   aIntro: "تدير WxExport وائل، محترف في الإدارة والإعلان بخبرة تزيد على 15 عاماً في التجارة الدولية وتنسيق الخدمات اللوجستية وإدارة المشاريع، ويقع مقرها في جاكرتا.",
   a1H: "الخبرة", a1P: "أكثر من 15 عاماً في الإدارة والإعلان والعلاقات العامة، منها عشر سنوات في قيادة قسم لدى موزع دولي.",
-  a2H: "الزراعة المستدامة", a2P: "حاصل على شهادة في إدارة الأراضي الزراعية المستدامة من جامعة فلوريدا، مطبقة في توريد المنتجات الزراعية.",
+  a2H: "الزراعة المستدامة", a2P: "حاصل على شهادة في إدارة الأراضي الزراعية المستدامة من جامعة فلوريدا، مطبقة في توريد المنتجات الزراعية، وذلك يساهم في تعزيز اختيار المنتجات الموثوقة وذات الجودة العالية.",
   a3H: "إدارة المشاريع", a3P: "شهادة Google في إدارة المشاريع Agile، مع التركيز على الجداول الواضحة والتواصل والتسليم في المواعيد.",
   prodH: "منتجاتنا",
   spH: "التوابل", spP: "القرفة والفلفل الأسود والقرنفل وجوزة الطيب والفانيليا من مزارعين ومصانع إندونيسية موثوقة.",
@@ -500,6 +504,7 @@ function setLang(l) {
   const meta = (sel, v) => document.querySelector(sel).setAttribute('content', v);
   document.documentElement.lang = l;
   document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('page').dir = (l === 'ar') ? 'rtl' : 'ltr';
   document.title = "WxExport - " + d.title;
   meta('meta[name="description"]', d.metaDesc);
   meta('meta[property="og:title"]', "WxExport - " + d.title);
