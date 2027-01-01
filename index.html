@@ -67,6 +67,7 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .about-card{background:#f7f8fa;border-radius:12px;padding:26px 22px;border-top:4px solid #c9a227}
 .about-card h3{margin:0 0 10px;color:#1f3a5f;font-size:18px}
 .about-card p{margin:0;color:#444;font-size:15px}
+.earn-tag{text-align:center;color:#1f3a5f;font-weight:bold;font-size:18px;margin:26px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
@@ -130,7 +131,7 @@ footer a{color:#1f3a5f;cursor:pointer;text-decoration:underline}
 body.dark{background:#0f172a;color:#e2e8f0}
 body.dark .stats{background:#111c31;border-bottom-color:#1e293b}
 body.dark .stats div{color:#e2e8f0;border-inline-end-color:#1e293b}
-body.dark .sec,body.dark .card h3,body.dark .about-card h3,body.dark .quote-box label,body.dark .faq summary{color:#c9a227}
+body.dark .sec,body.dark .card h3,body.dark .about-card h3,body.dark .quote-box label,body.dark .faq summary,body.dark .earn-tag{color:#c9a227}
 body.dark .about-intro,body.dark .card p,body.dark .about-card p,body.dark .quote-box p.note,body.dark .comply-list,body.dark .faq p{color:#cbd5e1}
 body.dark .about-card,body.dark .steps li,body.dark .quote-box,body.dark .faq details{background:#1e293b;border-color:#334155}
 body.dark .card{background:#1e293b;border-color:#334155}
@@ -285,7 +286,8 @@ body.dark .wm-brand{color:#cbd5e1}
 
 <section class="wrap" id="earn">
   <h2 class="sec" id="e-h"></h2>
-  <p class="about-intro" id="e-p"></p>
+  <div class="about-cards" id="earn-cards"></div>
+  <p class="earn-tag" id="e-tag"></p>
 </section>
 
 <section class="wrap" id="faq">
@@ -386,7 +388,12 @@ en: {
   cH: "Compliance by Product",
   cList: ["Wood and furniture: timber legality certificate (SVLK), required by many export markets including the United States.", "Food products: halal certification where the destination market requires it.", "Agricultural products: phytosanitary certificate for export.", "All products: export documents prepared according to the buyer's country requirements."],
   eH: "How We Earn",
-  eP: "Our fee is paid by the buyer and agreed in writing before work begins. We do not accept commissions or incentives from suppliers, so our recommendations serve your interests.",
+  eCards: [
+    {h: "Buy-Side Only", p: "Our fee is paid by the buyer alone."},
+    {h: "No Supplier Commissions", p: "We accept nothing from suppliers, so prices are never inflated to cover a commission."},
+    {h: "Full Transparency", p: "Every party knows exactly where the money goes."}
+  ],
+  eTag: "Our recommendations serve the buyer alone.",
   fH: "Frequently Asked Questions",
   faqs: [
     {q: "What are your price terms?", a: "We quote FOB, CIF or EXW depending on your needs. FOB includes goods loaded at the Indonesian port; CIF includes shipping and insurance to your port; EXW means the price is based on the supplier's premises."},
@@ -444,7 +451,12 @@ id: {
   cH: "Kepatuhan Menurut Produk",
   cList: ["Kayu dan furnitur: sertifikat legalitas kayu (SVLK), yang diwajibkan oleh banyak pasar ekspor termasuk Amerika Serikat.", "Produk pangan: sertifikasi halal jika pasar tujuan memerlukannya.", "Produk pertanian: sertifikat fitosanitari untuk ekspor.", "Semua produk: dokumen ekspor disiapkan sesuai persyaratan negara pembeli."],
   eH: "Cara Kami Mendapat Penghasilan",
-  eP: "Biaya kami dibayar oleh pembeli dan disepakati secara tertulis sebelum pekerjaan dimulai. Kami tidak menerima komisi atau insentif dari pemasok, sehingga rekomendasi kami mengutamakan kepentingan Anda.",
+  eCards: [
+    {h: "Khusus Pembeli", p: "Biaya kami hanya dibayar oleh pembeli."},
+    {h: "Tanpa Komisi Pemasok", p: "Kami tidak menerima apa pun dari pemasok, sehingga harga tidak dinaikkan untuk menutup komisi."},
+    {h: "Transparansi Penuh", p: "Setiap pihak tahu persis ke mana uangnya mengalir."}
+  ],
+  eTag: "Rekomendasi kami hanya melayani pembeli.",
   fH: "Pertanyaan yang Sering Diajukan",
   faqs: [
     {q: "Apa syarat harga Anda?", a: "Kami memberi penawaran dengan FOB, CIF, atau EXW sesuai kebutuhan Anda. FOB mencakup barang yang dimuat di pelabuhan Indonesia; CIF mencakup pengiriman dan asuransi hingga pelabuhan Anda; EXW berarti harga berdasarkan lokasi pemasok."},
@@ -502,7 +514,12 @@ ar: {
   cH: "الامتثال حسب نوع المنتج",
   cList: ["الأخشاب والأثاث: شهادة قانونية الأخشاب (SVLK)، وهي مطلوبة في كثير من أسواق التصدير ومنها الولايات المتحدة.", "المنتجات الغذائية: شهادة حلال عندما يتطلبها السوق المستهدف.", "المنتجات الزراعية: شهادة صحة نباتية للتصدير.", "جميع المنتجات: مستندات تصدير تُعد وفق متطلبات بلد المشتري."],
   eH: "كيف نحصل على أتعابنا",
-  eP: "تُدفع أتعابنا من المشتري وتُتفق كتابياً قبل بدء العمل. نحن لا نقبل عمولات أو حوافز من الموردين، لذلك تخدم توصياتنا مصلحتك.",
+  eCards: [
+    {h: "الوسيط الخالص", p: "أتعابنا تُدفع من المشتري وحده."},
+    {h: "لا عمولات من الموردين", p: "لا نتلقى أي مبلغ من المورد، فلا يُرفع السعر لتعويض عمولة."},
+    {h: "شفافية كاملة", p: "كل طرف يعرف أين تذهب أمواله."}
+  ],
+  eTag: "توصياتنا تخدم المشتري وحده.",
   fH: "الأسئلة الشائعة",
   faqs: [
     {q: "ما هي شروط الأسعار لديكم؟", a: "نقدّم عرض أسعار بنظام FOB أو CIF أو EXW حسب احتياجك. يشمل FOB البضاعة المحمّلة في ميناء إندونيسيا، ويشمل CIF الشحن والتأمين حتى ميناء الوصول، ويعني EXW أن السعر يُحسب من موقع المورد."},
@@ -613,7 +630,8 @@ function setLang(l) {
   set('c-h', d.cH);
   document.getElementById('c-list').innerHTML = d.cList.map(x => `<li>${x}</li>`).join('');
   set('e-h', d.eH);
-  set('e-p', d.eP);
+  document.getElementById('earn-cards').innerHTML = d.eCards.map(c => `<div class="about-card"><h3>${c.h}</h3><p>${c.p}</p></div>`).join('');
+  set('e-tag', d.eTag);
   set('f-h', d.fH);
   document.getElementById('faq-list').innerHTML = d.faqs.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
   set('t-contact-h', d.contactH);
