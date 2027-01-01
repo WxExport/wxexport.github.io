@@ -85,6 +85,12 @@ nav{position:sticky;top:0;z-index:10;background:#1f3a5f;color:#fff;display:flex;
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .steps li{display:flex;align-items:flex-start;gap:6px;background:#f7f8fa;border-radius:12px;padding:22px 18px;color:#333}
 .num{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#c9a227;color:#1f3a5f;font-weight:bold}
+.comply-list{max-width:760px;margin:0 auto;padding-inline-start:20px;color:#444;font-size:15px}
+.comply-list li{margin-bottom:8px}
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:bold;color:#1f3a5f}
+.faq p{margin:10px 0 0;color:#444;font-size:15px}
 .contact-box{background:#1f3a5f;color:#fff;border-radius:12px;padding:36px 24px;text-align:center}
 .contact-box h2{margin:0 0 10px;color:#c9a227}
 .contact-box p{margin:0 0 18px;opacity:.95}
@@ -124,9 +130,9 @@ footer a{color:#1f3a5f;cursor:pointer;text-decoration:underline}
 body.dark{background:#0f172a;color:#e2e8f0}
 body.dark .stats{background:#111c31;border-bottom-color:#1e293b}
 body.dark .stats div{color:#e2e8f0;border-inline-end-color:#1e293b}
-body.dark .sec,body.dark .card h3,body.dark .about-card h3,body.dark .quote-box label{color:#c9a227}
-body.dark .about-intro,body.dark .card p,body.dark .about-card p,body.dark .quote-box p.note{color:#cbd5e1}
-body.dark .about-card,body.dark .steps li,body.dark .quote-box{background:#1e293b;border-color:#334155}
+body.dark .sec,body.dark .card h3,body.dark .about-card h3,body.dark .quote-box label,body.dark .faq summary{color:#c9a227}
+body.dark .about-intro,body.dark .card p,body.dark .about-card p,body.dark .quote-box p.note,body.dark .comply-list,body.dark .faq p{color:#cbd5e1}
+body.dark .about-card,body.dark .steps li,body.dark .quote-box,body.dark .faq details{background:#1e293b;border-color:#334155}
 body.dark .card{background:#1e293b;border-color:#334155}
 body.dark .steps li{color:#e2e8f0}
 body.dark .icon{background:#334155;border-color:#c9a227}
@@ -267,6 +273,26 @@ body.dark .wm-brand{color:#cbd5e1}
   <ol class="steps" id="t-how"></ol>
 </section>
 
+<section class="wrap" id="inspect">
+  <h2 class="sec" id="i-h"></h2>
+  <p class="about-intro" id="i-p"></p>
+</section>
+
+<section class="wrap" id="comply">
+  <h2 class="sec" id="c-h"></h2>
+  <ul class="comply-list" id="c-list"></ul>
+</section>
+
+<section class="wrap" id="earn">
+  <h2 class="sec" id="e-h"></h2>
+  <p class="about-intro" id="e-p"></p>
+</section>
+
+<section class="wrap" id="faq">
+  <h2 class="sec" id="f-h"></h2>
+  <div class="faq" id="faq-list"></div>
+</section>
+
 <section class="wrap" id="contact">
   <div class="contact-box">
     <h2 id="t-contact-h"></h2>
@@ -355,6 +381,20 @@ en: {
   lName: "Full name", lCountry: "Country", lProduct: "Product", lQty: "Quantity (e.g. 1 container, 500 kg)", lPort: "Destination port", lEmail: "Email (optional)", lMsg: "Additional details", qSend: "Send via WhatsApp",
   howH: "How We Work",
   how: ["Tell us the product, quantity and destination port.", "We find and verify suppliers for you.", "We arrange samples and quality checks.", "We handle documents and shipping coordination."],
+  iH: "Quality Inspection Before Shipping",
+  iP: "Before any container leaves Indonesia, we inspect the goods against your written specifications. You receive a photo report showing the product, quantity, packing and condition, so you approve the shipment before it is sent.",
+  cH: "Compliance by Product",
+  cList: ["Wood and furniture: timber legality certificate (SVLK), required by many export markets including the United States.", "Food products: halal certification where the destination market requires it.", "Agricultural products: phytosanitary certificate for export.", "All products: export documents prepared according to the buyer's country requirements."],
+  eH: "How We Earn",
+  eP: "Our fee is paid by the buyer and agreed in writing before work begins. We do not accept commissions or incentives from suppliers, so our recommendations serve your interests.",
+  fH: "Frequently Asked Questions",
+  faqs: [
+    {q: "What are your price terms?", a: "We quote FOB, CIF or EXW depending on your needs. FOB includes goods loaded at the Indonesian port; CIF includes shipping and insurance to your port; EXW means the price is based on the supplier's premises."},
+    {q: "What is the minimum order?", a: "It depends on the product. Tell us what you need and we will confirm the minimum quantity with the supplier."},
+    {q: "How long does production take?", a: "The timeline is confirmed for each order once samples and payment terms are agreed."},
+    {q: "How is payment handled?", a: "Payment terms are agreed in writing before production, typically with a deposit and a balance settled after inspection and before shipping."},
+    {q: "Can I order a trial shipment first?", a: "Yes. A small trial order is the best way to test the process before committing to a full season."}
+  ],
   contactH: "Contact Us",
   contactP: "Tell us what you need and we will reply with a quote.",
   fPriv: "Privacy Policy", fTerms: "Terms of Service",
@@ -399,6 +439,20 @@ id: {
   lName: "Nama lengkap", lCountry: "Negara", lProduct: "Produk", lQty: "Jumlah (misalnya 1 kontainer, 500 kg)", lPort: "Pelabuhan tujuan", lEmail: "Email (opsional)", lMsg: "Keterangan tambahan", qSend: "Kirim lewat WhatsApp",
   howH: "Cara Kami Bekerja",
   how: ["Beri tahu kami produk, jumlah, dan pelabuhan tujuan.", "Kami mencari dan memverifikasi pemasok untuk Anda.", "Kami mengatur sampel dan pemeriksaan kualitas.", "Kami mengurus dokumen dan koordinasi pengiriman."],
+  iH: "Pemeriksaan Kualitas Sebelum Pengiriman",
+  iP: "Sebelum kontainer meninggalkan Indonesia, kami memeriksa barang sesuai spesifikasi tertulis Anda. Anda menerima laporan foto yang menunjukkan produk, jumlah, kemasan, dan kondisinya, sehingga Anda menyetujui pengiriman sebelum barang dikirim.",
+  cH: "Kepatuhan Menurut Produk",
+  cList: ["Kayu dan furnitur: sertifikat legalitas kayu (SVLK), yang diwajibkan oleh banyak pasar ekspor termasuk Amerika Serikat.", "Produk pangan: sertifikasi halal jika pasar tujuan memerlukannya.", "Produk pertanian: sertifikat fitosanitari untuk ekspor.", "Semua produk: dokumen ekspor disiapkan sesuai persyaratan negara pembeli."],
+  eH: "Cara Kami Mendapat Penghasilan",
+  eP: "Biaya kami dibayar oleh pembeli dan disepakati secara tertulis sebelum pekerjaan dimulai. Kami tidak menerima komisi atau insentif dari pemasok, sehingga rekomendasi kami mengutamakan kepentingan Anda.",
+  fH: "Pertanyaan yang Sering Diajukan",
+  faqs: [
+    {q: "Apa syarat harga Anda?", a: "Kami memberi penawaran dengan FOB, CIF, atau EXW sesuai kebutuhan Anda. FOB mencakup barang yang dimuat di pelabuhan Indonesia; CIF mencakup pengiriman dan asuransi hingga pelabuhan Anda; EXW berarti harga berdasarkan lokasi pemasok."},
+    {q: "Berapa jumlah pesanan minimum?", a: "Bergantung pada produk. Beri tahu kami kebutuhan Anda, dan kami akan memastikan jumlah minimum dengan pemasok."},
+    {q: "Berapa lama proses produksi?", a: "Jadwalnya dipastikan untuk setiap pesanan setelah sampel dan syarat pembayaran disepakati."},
+    {q: "Bagaimana pembayarannya?", a: "Syarat pembayaran disepakati secara tertulis sebelum produksi, umumnya dengan uang muka dan pelunasan setelah pemeriksaan dan sebelum pengiriman."},
+    {q: "Bisakah saya memesan pengiriman percobaan terlebih dahulu?", a: "Bisa. Pesanan percobaan kecil adalah cara terbaik untuk menguji proses sebelum berkomitmen untuk satu musim penuh."}
+  ],
   contactH: "Hubungi Kami",
   contactP: "Beri tahu kami kebutuhan Anda, dan kami akan membalas dengan penawaran.",
   fPriv: "Kebijakan Privasi", fTerms: "Syarat Layanan",
@@ -443,6 +497,20 @@ ar: {
   lName: "الاسم الكامل", lCountry: "الدولة", lProduct: "المنتج", lQty: "الكمية (مثال: حاوية واحدة، 500 كغ)", lPort: "ميناء الوصول", lEmail: "البريد الإلكتروني (اختياري)", lMsg: "تفاصيل إضافية", qSend: "أرسل عبر واتساب",
   howH: "كيف نعمل",
   how: ["أخبرنا بالمنتج والكمية وميناء الوصول.", "نبحث عن الموردين ونتحقق منهم لصالحك.", "ننظم العينات وفحوصات الجودة.", "نتولى المستندات وتنسيق الشحن."],
+  iH: "فحص الجودة قبل الشحن",
+  iP: "قبل أن تغادر أي حاوية إندونيسيا، نفحص البضاعة وفق المواصفات المكتوبة التي تزوّدنا بها. تصلك تقرير مصوّر يوضح المنتج والكمية والتغليف والحالة، فتوافق على الشحنة قبل إرسالها.",
+  cH: "الامتثال حسب نوع المنتج",
+  cList: ["الأخشاب والأثاث: شهادة قانونية الأخشاب (SVLK)، وهي مطلوبة في كثير من أسواق التصدير ومنها الولايات المتحدة.", "المنتجات الغذائية: شهادة حلال عندما يتطلبها السوق المستهدف.", "المنتجات الزراعية: شهادة صحة نباتية للتصدير.", "جميع المنتجات: مستندات تصدير تُعد وفق متطلبات بلد المشتري."],
+  eH: "كيف نحصل على أتعابنا",
+  eP: "تُدفع أتعابنا من المشتري وتُتفق كتابياً قبل بدء العمل. نحن لا نقبل عمولات أو حوافز من الموردين، لذلك تخدم توصياتنا مصلحتك.",
+  fH: "الأسئلة الشائعة",
+  faqs: [
+    {q: "ما هي شروط الأسعار لديكم؟", a: "نقدّم عرض أسعار بنظام FOB أو CIF أو EXW حسب احتياجك. يشمل FOB البضاعة المحمّلة في ميناء إندونيسيا، ويشمل CIF الشحن والتأمين حتى ميناء الوصول، ويعني EXW أن السعر يُحسب من موقع المورد."},
+    {q: "ما هي الكمية الدنيا للطلب؟", a: "تختلف حسب المنتج. أخبرنا باحتياجك وسنتأكد من الحد الأدنى للكمية مع المورد."},
+    {q: "كم تستغرق مرحلة الإنتاج؟", a: "يُحدَّد الجدول الزمني لكل طلب بعد الاتفاق على العينات وشروط الدفع."},
+    {q: "كيف يتم الدفع؟", a: "تُتفق شروط الدفع كتابياً قبل الإنتاج، وغالباً بدفعة مقدمة ثم تسوية الرصيد بعد الفحص وقبل الشحن."},
+    {q: "هل يمكنني طلب شحنة تجريبية أولاً؟", a: "نعم. الطلب التجريبي الصغير هو أفضل طريقة لاختبار العمل قبل الالتزام بموسم كامل."}
+  ],
   contactH: "تواصل معنا",
   contactP: "أخبرنا بما تحتاجه وسنرد عليك بعرض سعر.",
   fPriv: "سياسة الخصوصية", fTerms: "شروط الخدمة",
@@ -540,6 +608,14 @@ function setLang(l) {
   set('l-msg', d.lMsg);
   set('q-send', d.qSend);
   set('t-how-h', d.howH);
+  set('i-h', d.iH);
+  set('i-p', d.iP);
+  set('c-h', d.cH);
+  document.getElementById('c-list').innerHTML = d.cList.map(x => `<li>${x}</li>`).join('');
+  set('e-h', d.eH);
+  set('e-p', d.eP);
+  set('f-h', d.fH);
+  document.getElementById('faq-list').innerHTML = d.faqs.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
   set('t-contact-h', d.contactH);
   set('t-contact-p', d.contactP);
   set('f-priv', d.fPriv);
